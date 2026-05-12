@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Mahsulot rasmi -->
+        <div class="col-md-6">
+            <img src="{{ product.image.url }}" class="img-fluid rounded shadow" alt="{{ product.name }}">
+        </div>
+
+        <!-- Mahsulot ma'lumotlari -->
+        <div class="col-md-6">
+            <h1 class="display-5 fw-bold">{{ product.name }}</h1>
+            <p class="text-muted">Kategoriya: <span class="badge bg-info text-dark">{{ product.category.name }}</span></p>
+            <hr>
+            <h3 class="text-success fw-bold">{{ product.price }} so'm</h3>
+            <p class="mt-4" style="font-size: 1.1rem; line-height: 1.6;">
+                {{ product.description }}
+            </p>
+            
+            <div class="d-grid gap-2 d-md-block mt-5">
+                <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary btn-lg px-4">
+                    <i class="bi bi-cart-plus"></i> Savatga qo'shish
+                </a>
+<!--                <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-secondary btn-lg px-4">Orqaga</a>-->
+                <button onclick="history.back()" class="btn btn-outline-secondary btn-lg px-4">Orqaga</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

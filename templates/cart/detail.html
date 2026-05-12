@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Sizning savatchangiz</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mahsulot</th>
+            <th>Miqdor</th>
+            <th>Narx</th>
+            <th>Jami</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart.items.all %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }} ta</td>
+            <td>{{ item.price }} so'm</td>
+            <td>{{ item.total }} so'm</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Savatchangiz bo'sh.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+{% for item in cart.items.all %}
+<tr>
+    <td>{{ item.product.name }}</td>
+    <td>
+        <div class="btn-group" role="group">
+            <a href="{% url 'update_cart_item' item.id 'decrement' %}" class="btn btn-sm btn-outline-secondary">-</a>
+
+            <span class="px-3 py-1 border">{{ item.quantity }}</span>
+
+            <a href="{% url 'update_cart_item' item.id 'increment' %}" class="btn btn-sm btn-outline-secondary">+</a>
+        </div>
+    </td>
+    <td>{{ item.price }} so'm</td>
+    <td>{{ item.total }} so'm</td>
+    <td>
+        <a href="{% url 'remove_from_cart' item.id %}" class="text-danger">
+            <i class="bi bi-trash"></i> O'chirish
+        </a>
+    </td>
+</tr>
+{% empty %}
+{% endfor %}
+
+<h4 class="text-end">Umumiy summa: {{ cart.total_price }} so'm</h4>
+
+{% if cart.items.exists %}
+    <a href="{% url 'checkout' %}" class="btn btn-primary float-end">Buyurtma berish (Telegram)</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container text-center mt-5">
+    <div class="alert alert-danger">
+        <h2>❌ Xatolik yuz berdi</h2>
+        <p>{{ error }}</p>
+        <a href="{% url 'cart_detail' %}" class="btn btn-warning">Savatchaga qaytish</a>
+    </div>
+</div>
+{% endblock %}
